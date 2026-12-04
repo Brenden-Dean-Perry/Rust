@@ -33,7 +33,7 @@ let number = if condition {5} else {6};
 
 ## Loops
 Rust provides 3 times of loops:
-1. loop
+1. Standard loop
 2. while
 3. for
 

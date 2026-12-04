@@ -142,7 +142,9 @@ let book: &[&String] = &[&"IT".to_string(), "Harry Potter".to_string(), "ZEN".to
 
 
 ``` rust
-let mut message: String = String::from("Hello, ");
+let mut message: String = String::from("Hello, "); // String:: is a module (aka namespace). 
+// You access elements in a module using :: rather than the dot operator.
+
 message.push_str("world!") // This appends the string.
 ```
 Output:

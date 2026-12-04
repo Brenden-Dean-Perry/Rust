@@ -98,9 +98,27 @@ cargo run
 
 This will recompile the project and run the .exe file.
 
-## Pros of Rust
+## About Rust
 
-Error messages are some of the cleanest a language has to offer. Rust often will provide suggestions on how to fix your issue!
+- <b>Helpful error messages.</b> Rust's compiler diagnostics are among the best of any language. They point to the exact problem, explain it, and often suggest a fix.
+- <b>Composition over inheritance. </b> Rust has no class inheritance. Behavior is shared through traits, and types are built by composing other types.
+- <b>Ownership and borrowing. </b> Rust's ownership model prevents whole classes of memory errors and data races at compile time, without a garbage collector. Together with the Send and Sync traits, this makes concurrent code much safer, although logic bugs like deadlocks are still possible.
+- <b>A small standard library. </b> Rust's standard library is deliberately minimal, so common needs like random numbers, regex, serialization and async runtimes come from crates. The ecosystem is large and high quality, and Cargo makes dependencies easy to manage, but some developers wish the standard library covered more. Even a modest project can pull in dozens of transitive dependencies, which adds build time and supply-chain considerations.
+
+## Why is Rust so difficult to learn
+Rust is deceptively simple. Its syntax looks like a clean, modern, high-level language, but underneath it is a systems language that makes you reason about memory directly. 
+
+<u>Note: Rust is technically not a low-level language. It is a high-level langauge that gives developers access to low-level concerns such as memory and allocation.</u>
+
+Ownership and borrowing are central to that. Every value has one owner, and references follow a strict rule: you can have many shared borrows or one mutable borrow, but not both at once. This is what lets Rust guarantee memory safety without a garbage collector.
+
+Within a small, local piece of code, these rules are easy to follow. The trouble starts when you abstract. In most languages, a function boundary hides how memory is managed. In Rust, ownership is part of the interface: function signatures, struct definitions and trait bounds must all say who owns data and how long references live. Lifetimes, closures and async code make this harder still.
+
+That is a big part of why Rust feels difficult. The difficulty is not that the rules are arbitrary, but that they surface at every level of abstraction.
+
+Therefore, ownership under standard programming abstraction is what makes Rust difficult.
+
+
 
 ## More Learning Resources & Documentation
 
