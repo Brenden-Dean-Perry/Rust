@@ -29,16 +29,22 @@ let _y = 4; // use underscore for unused variables to suppress compiler warnings
 ```
 
 ## Comments
-
+### Single line:
 ```rust
 // single line quote
+```
 
+### Multi-line:
+``` rust
 /*
 Multi-line comments
 Can also work
 Using these tags
 */
+```
 
+### Documentation String Comments
+``` rust
 /// Divides two numbers and returns the result.
 ///
 /// Use this when you need checked division that returns an error 
