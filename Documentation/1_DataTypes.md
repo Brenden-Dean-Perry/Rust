@@ -4,6 +4,25 @@
 
 Rust is a statically typed programming language.
 
+### Type inference
+If we do not declare a type, then the compiler will infer one for us even though it is strictly a statically typed language
+
+The compiler figures out the exact type at compile time by looking at the value you assign and how you use the variable later in the code.
+
+``` rust
+let count = 5;        // Inferred as i32 by default
+let price = 19.99;    // Inferred as f64 by default
+let active = true;    // Inferred as bool
+```
+
+In day-to-day Rust, the idiomatic approach is to omit types on let bindings whenever the compiler can figure them out—similar to using var in C#—and only add them when required or when doing so makes complex code easier to read.
+
+However, there are a few places where Rust requires you to declare the type explicitly:
+- Function signatures. Parameter types and return types must always be declared so the function's contract is clear.
+- Constants and statics. const and static items always require explicit type annotations.
+- Ambiguous expressions. When a method can return multiple possible types (such as .parse() or .collect()), you have to specify which one you want.
+- Empty collections or None. If you create a Vec::new() or assign None to an Option without immediately inserting a typed value, the compiler needs a hint to know what type it will eventually hold.
+
 ### Primary data types
 1. int
 2. float
@@ -50,6 +69,44 @@ The character type representing a single unicode charater type.
 
 ``` rust
 let letter: char = 'a';
+```
+
+### Data type extras
+#### Type annotation
+
+``` rust
+let v: u8 = 38_u8; // We can annotate a type directly on a value.
+let v2: u16 = 38_u8 as u16; // We can also convert a type using the as keyword.
+```
+
+#### Type of
+``` rust
+let x: i32 = 5;
+assert_eq!("u32".to_string(), typeof(&x)); // This will panic if not equal
+// Note: we pass x as reference to avoid reallocation or borrowing.
+
+fn type_of<T>(_: &T) -> String{
+    format!("{}", std::any::type_name::<T>()) // i32
+}
+```
+
+#### Data type max
+``` rust
+let x: i8 = i8::MAX; // = 127
+let y: u8 = u8::MAX; // = 255
+```
+
+#### Safe add:
+``` rust
+let v1: u16 = 251_u16 + 8;
+let v2: i16 = i16::checked_add(251, 8).unwrap(); // check_add safe adds two values with error handling. Unwrap retrives the result of the successful path.
+```
+
+#### Adding in different number formats:
+```rust 
+// decimal (with _ as delimitor) + hexadecimal + octal + binary number formats
+let v = 1_024 + 0xff + 0o77 + 0X1111_1111; // 0X1111_1111; = 255 (binary)
+assert!(v == 1597); // This works! You can add numbers of different number formats. 
 ```
 
 ## Compound Data Types
@@ -119,6 +176,22 @@ println!("Human Tuple: {:?}", my_tuple);
 
 Despite the lack of data type declaration, this will still work!
 
+We can also declare mutable variables within a tuple:
+
+``` rust
+let (mut x, y) = (1, 2);
+x += 2; // This works
+y = 4; // This fails since y is immutable!
+```
+
+#### Destructuring
+
+``` rust 
+let (x, y); // Declares two variables at once: x & y
+(x, ..) = (3, 4); // Here we set x = 3 and ignore the other value in the tuple.
+[.., y] = [1, 2]; // Here we have an array. We set y = 2 and ignore the first value.
+```
+
 ### 3. Slices
 Dynamically sized view into a contiguous region of memory.
 
@@ -182,3 +255,5 @@ Output:
 Slice value: Hello
 ```
 Note: First element (index=0) is inclusive, last element is exclusive(index=5).
+
+## Binary 

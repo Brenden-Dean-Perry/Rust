@@ -52,7 +52,8 @@ You can create a rust program as follows:
 
 ```rust
 fn main(){
-    println!("Hello, world!"); 
+    println!("Hello, world!");  // print with new line
+    print!("Test!") // print
 }
 ```
 3. In your terminal run:

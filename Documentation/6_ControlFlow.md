@@ -101,3 +101,74 @@ for element in a {
     println!("{element}");
 }
 ```
+
+### Use of ranges
+
+Loop using iterative (exclusive) range
+``` rust
+let mut sum: i32 = 0;
+// from 0 (inclusive) to 4 (exclusive)
+// Thus: loop 0, 1, 2, 3, stop
+for i in 0..4{
+    sum += 1
+}
+assert!(sum == 4)
+```
+
+Loop using iterative (inclusive) range
+``` rust
+let mut sum: i32 = 0;
+// from 0 (inclusive) to 4 (inclusive)
+// Thus: loop 0, 1, 2, 3, 4, stop
+for i in 0..=4{
+    sum += 1
+}
+assert!(sum == 5)
+```
+
+Reverse direction also works!
+``` rust
+let mut sum: i32 = 0;
+// from 0 (inclusive) to 4 (exclusive)
+// Thus: loop -3, -2, -1, 0, 1, stop
+for i in -3..2{
+    sum += 1
+}
+assert!(sum == -5)
+```
+
+Works with more than numbers:
+``` rust
+for c in 'a'..='z'{
+    print!("{}", c);
+}
+```
+Output:
+
+abcdefghijklmnopqrstuvwxyz
+
+Works with more than numbers:
+``` rust
+for c in 'a'..='z'{
+    println!("{}", c as u8);
+}
+```
+Output:
+<code>
+97
+98
+99
+...
+</code>
+This prints our the ascii codes for the characters from a to z.
+
+#### Other range methods
+```rust
+use std::ops::(Range, RangeInclusive);
+fn main(){
+    assert_eq!((1..5), Range{start: 1, end: 5});
+    assert_eq!((1..=5), RangeInclusive{start: 1, end: 5});
+    print!("Success");
+}
+
+```
