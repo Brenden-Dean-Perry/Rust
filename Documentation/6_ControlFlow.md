@@ -144,8 +144,9 @@ for c in 'a'..='z'{
 }
 ```
 Output:
-
+```
 abcdefghijklmnopqrstuvwxyz
+```
 
 Works with more than numbers:
 ``` rust
@@ -154,12 +155,12 @@ for c in 'a'..='z'{
 }
 ```
 Output:
-<code>
+```
 97
 98
 99
 ...
-</code>
+```
 This prints our the ascii codes for the characters from a to z.
 
 #### Other range methods

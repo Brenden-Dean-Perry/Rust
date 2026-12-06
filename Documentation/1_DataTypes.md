@@ -28,6 +28,7 @@ However, there are a few places where Rust requires you to declare the type expl
 2. float
 3. bool
 4. char
+5. unit type
 
 ### 1. Integer
 Rust has signed and unsigned types of different size.
@@ -60,6 +61,27 @@ Represents true and false.
 
 ``` rust
 let is_running: bool = true;
+
+assert!(true && false, false); // And
+assert!(true || false, true); // Or
+assert!(!true == false);
+```
+
+#### Binary Operations
+``` rust
+println!("0011 And 0101 is {:04b}", 0b0011u32 & 0b0101);
+println!("0011 OR 0101 is {:04b}", 0b0011u32 | 0b0101);
+println!("0011 XOR 0101 is {:04b}", 0b0011u32 ^ 0b0101);
+println!("1 << 5 is {}", 1u32 << 5);
+println!("0x80 >> 2 is 0x{:x}", 0x80u32 >> 2);
+```
+Output:
+```
+0011 And 0101 is 0001
+0011 OR 0101 is 0111
+0011 XOR 0101 is 0110
+1 << 5 is 32
+0x80 >> 2 is 0x20
 ```
 
 ### 4. Char
@@ -68,7 +90,53 @@ The character type representing a single unicode charater type.
 
 
 ``` rust
-let letter: char = 'a';
+let letter: char = 'a'; // single quotes are used for chars
+```
+
+``` rust
+use std::mem::size_of_val;
+
+fn main(){
+    let c1 = 'a';
+    assert_eq!(size_of_value(&c1), 4); // Chars are big enough to hold all unicode symbol. It uses 4 bytes of memory per char.
+    print!("Success")
+}
+
+```
+
+### 5. unit type
+
+In Rust, the unit type is written as () and represents the absence of a meaningful value. It is a zero-sized type (taking up 0 bytes of memory) with only one possible value, which is also written as ().
+
+Conceptually, it is an empty tuple (a tuple with zero elements) and serves a role similar to void in languages like C, C++, or Java. Unlike void—which signifies the complete lack of a type—() is a real, concrete type in Rust's type system. <u> It is not the same as null!</u> 
+
+``` rust
+let x: () = ();
+
+// Funtion that doesn't return a value technically returns a unit type implicitly
+fn print_test() -> (){
+    println!("Hello, World!")
+}
+
+assert_eq!(x, print_test());
+```
+
+
+``` rust
+// This function is the same without the explict unit type return annotation.
+fn print_test_without_annotation(){
+    println!("Hello, World!")
+}
+
+assert_eq!((), print_test_without_annotation());
+```
+
+```rust
+use std::mem::size_of_val;
+fn main(){
+    let unit: () = ();
+    assert!(size_of_value(&unit) == 0) // unit type uses zero bytes
+}
 ```
 
 ### Data type extras
@@ -256,4 +324,3 @@ Slice value: Hello
 ```
 Note: First element (index=0) is inclusive, last element is exclusive(index=5).
 
-## Binary 
