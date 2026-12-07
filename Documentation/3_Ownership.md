@@ -534,6 +534,45 @@ fn main() {
     println!("{}", _x); // Now safe to read `_x` as mutable ownership transfers back to _x.
 }
 ```
+### Partial Move
+Within the de-construction of a single variable, both by-move and by-reference pattern bindings can be used at the same time. Doing this results in a parital move of the variable, which means that part of the variable will be moved while other parts stay.
+
+In such as case, the parent variable cannot be used afterwards as a whole, however, the parts that are only referenced (and not moved) can still be used.
+
+``` rust
+struct Person{
+    name: String, // reference type allocated on heap
+    age: Box<u8>, // reference type allocated on heap
+}
+
+let person: Person = Person {
+    name: String::from("Alice"),
+    age: Box::new(20),
+}
+
+// name is moved out of person, but age is referenced. So person still owns age underlying data.
+let Person {name, ref age} = person; // de-constructing the person
+
+println!("The person's age is {}", age);
+println!("The person's name is {}", name);
+
+// println!("The person struct is {:?}", person); // Error! borrow of paritially moved value 'person' occurs
+
+//'person' cannot be used, but person.age can be used as it is not moved
+println!("The person's age from person struct is {}", person.age)
+
+```
+
+De-constructing with tuples:
+```rust
+let t: (String, String) = (String::from("hello"), String::from("world"));
+
+let _s: String = t.0; // ownership is transferred to _s
+
+//println!("{:?}", t.0); // this will not work since you can no longer access t.0
+
+println!("{:?}", t.1);  // this works becuase t still owns the value at index 1
+```
 
 ## Example Implementation
 

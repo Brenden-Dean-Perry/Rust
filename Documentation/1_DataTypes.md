@@ -230,6 +230,12 @@ Fruits Array 2nd Element: Banana
 Fruits Array 3rd Element: Orange
 ```
 
+Type inference example:
+``` rust
+let arr0 = [1, 2, 3]; // We can let the compiler infer the data type
+let arr: [_; 3] = ['a', 'b', 'c']; // If we still want to declare the capacity, we can use this. The data type is left undeclared using an underscore, but the capacity of the array is still set to 3. 
+```
+
 ### 2. Tuples
 
 ```rust
@@ -402,7 +408,8 @@ fn main(){
 Iterating chars:
 ``` rust
 fn main(){
-    for c in "Hello, world".chars(){ // chars is a iterator
+    for c in "Hello, world".chars(){ // chars is a iterator (aka IEnumerable from C#)
         println!("{}",c);
     }
 }
+```
