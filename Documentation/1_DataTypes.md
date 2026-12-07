@@ -179,7 +179,9 @@ assert!(v == 1597); // This works! You can add numbers of different number forma
 
 ## Compound Data Types
 
-Arrays, tuples, slices, and strings (slice strings)
+<u>Compount data types</u> are data types that are comprised of other types. 
+
+Arrays, tuples, slices, and strings.
 
 ### 1. Array
 A fixed size collection of elements of the same types allocated on the stack.
@@ -260,6 +262,19 @@ let (x, y); // Declares two variables at once: x & y
 [.., y] = [1, 2]; // Here we have an array. We set y = 2 and ignore the first value.
 ```
 
+#### Element Access
+``` rust
+let values: (i32, i32) = (4, 5);
+let v: i32 = values.0 // Access tuple element at 0 index.
+// values.1 would access the element at index 1.
+
+println!("First element: {}, v");
+```
+
+```
+First element: 4
+```
+
 ### 3. Slices
 Dynamically sized view into a contiguous region of memory.
 
@@ -276,6 +291,14 @@ let book: &[&String] = &[&"IT".to_string(), "Harry Potter".to_string(), "ZEN".to
 ```
 
 ### 4. Strings vs String Slices (&str)
+
+In Rust we have three types of strings:
+ 1. Strings - A string is a heap-allocated string type that owns its contents and is mutable.
+
+2. String slices - Is an immutable sequence of UTF-8 bytes in memory, it does not own the underlying data and is immutable. Think of &str (aka a string slice) as a view on a sequence of characters stored in memory.
+
+3. String literal - Is a sequence of charaters enclosed in double quotes. Is fixed size. It is stored in static storage meaning it is valid throughout the entire lifetime of the program. It is hardcoded into the executable and stored in read-only memory, meaning they are immutable.
+
 #### String
 - Strings are growable dynamically, hence they are mutable. 
 - They are also owned string types. More on this when we discuss ownership.
@@ -303,19 +326,18 @@ Note: In order to change an element we must use the keyword "mut" to tell rust t
 
 Here we declare a string on the heap. And then create a string slice that has a pointer to the string on the heap.
 ``` rust
-let string: String = String::from("Hello, World!");
-let slice: &str = &string;
-println!("Slice value: {}", slice);
+let string: String = String::from("Hello, World!");// string is a pointer to a string stored on the heap
 
+let slice: &str = &string;// our slice uses a reference to string. So string still has ownership of the underlying data
+println!("Slice value: {}", slice);
 ```
 
 Assessing a specific range of the string slice:
 ``` rust
-let string: String = String::from("Hello, World!");
-// 
-let slice: &str = &string[0..5];
-println!("Slice value: {}", slice);
+let string: String = String::from("Hello, World!"); 
 
+let slice: &str = &string[0..5]; 
+println!("Slice value: {}", slice);
 ```
 
 ```
@@ -324,3 +346,63 @@ Slice value: Hello
 ```
 Note: First element (index=0) is inclusive, last element is exclusive(index=5).
 
+Working with string literals:
+``` rust
+fn main(){
+    let s: &str= "hello, world"; // string literal hard coded into the executable.
+    // We can't use a str, but we can use &str (or a reference to a str)
+}
+```
+
+
+``` rust
+fn main(){
+    let s: Box<str> = "hello, world".into(); // into method converts the data into the annotated type. Since we are using a Box<str> we are allocating the string literal on the heap
+}
+```
+
+``` rust
+fn main(){
+    let s: &str = "hello, world";
+    greetings(s) // we don't need to pass a reference to s (&s) since s is already the type we need
+}
+
+fn greetings(s: &str) {
+    println!("{}", s)
+}
+```
+
+Replace:
+``` rust
+fn main(){
+    let mut s: String = String::from("I like cats");
+    let s1 = s.replace("cats", "dogs");
+
+    assert_eq!(s1, "I like dogs");
+    print!("Success!");
+}
+```
+
+Concat: you can only concat a String with a &str (string slice).
+``` rust
+fn main(){
+    let s1: String = String::from("hello,");
+    let s2: String = Stirng::from("world!");
+
+    // Option 1:
+    let s3: String = s1 + s2.as_str(); // Converted s2 string to string slice
+
+    // Option 2:
+    // let s3: String = s1 + &s2; // Converted s2 string to string slice by passing reference to string
+    assert_eq!(s3, "hello, world!");
+
+    // println!("{}", s1); you can't call s1 here since s1 data is now owned by s3!
+}
+```
+Iterating chars:
+``` rust
+fn main(){
+    for c in "Hello, world".chars(){ // chars is a iterator
+        println!("{}",c);
+    }
+}

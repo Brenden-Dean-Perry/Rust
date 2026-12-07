@@ -30,6 +30,15 @@ fn hello_message(message: &str){
 }
 ```
 
+## Returning Values from a function
+
+Rust has a standard return keyword. But it is not the only way to return a value from a function as we will see soon...
+``` rust
+fn get_value() -> i32{ // notices that we must declare the return type of a function.
+    return 42; 
+}
+```
+
 ## Expressions verse statements
 - Expressions anything that returns a value.
 
@@ -51,11 +60,7 @@ let x: i32 = 5; // statments end in ";"
 - Conditionals / Control Flow: if condition {value1} else {value2}
 - ({code})
 
-For example:
-
-Rust does not allow use to declare variables outside of the main function.
-
-Instead you need to use const or static keyword for global variables declared outside of main:
+Note: Rust does not allow use to declare variables outside of the main function. Instead you need to use const or static keyword for global variables declared outside of main (see below):
 
 ``` rust
 fn main(){
@@ -78,12 +83,12 @@ fn main(){
     let x: i32 {
         let price: i32 = 5;
         let qty: i32 = 10;
-        price * qty // the return value expression does not end in ";"
+        price * qty // the return value expression does not end in ";". 
     }
 }
 ```
 
-You can also use expressions directly
+You can also use expressions directly to return values within functions without the need for the return keyword:
 ``` rust
 fn main(){
     println!("Value {}", add(3, 4));
