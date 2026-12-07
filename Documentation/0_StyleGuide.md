@@ -69,3 +69,29 @@ pub fn safe_divide(numerator: i32, denominator: i32) -> Result<i32, &'static str
         Ok(numerator / denominator)
     }
 }
+```
+## Printing to Console
+
+To print to the console we generally use the following macros provided by Rust:
+```rust
+println!("Hello, "); // prints to the text + a new line.
+print!("world!"); // only prints
+```
+
+To print elements, we use string templates:
+``` rust
+x: i32 = 5;
+y: i32 = 6;
+println!("Value of x: {} and value of y: {}", x, y)
+```
+
+Output:
+```
+Value of x: 5 and value of y: 6
+```
+
+Notes on printing elements:
+- {}: Intended for end users and readable text. Built-in primitives (like numbers, booleans, and strings) implement Display, while custom structs and enums usually do not unless you implement it manually.
+- {:?} Intended for debugging, logging, and inspecting internal structure. Many types—including collections, Option, Result, and custom structs
+- {:#?} ("pretty-print") formats the debug output across multiple lines with indentation, which is helpful for deeply nested structs or large collections.
+- {:.2} formates the output to print the value with two decimal places. Rust will automatically round the value.

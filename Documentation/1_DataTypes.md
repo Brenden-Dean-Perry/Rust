@@ -186,6 +186,8 @@ Arrays, tuples, slices, and strings.
 ### 1. Array
 A fixed size collection of elements of the same types allocated on the stack.
 
+Since the size is known at compile time, arrays are allocated on the stack.
+
 ``` rust
 let numbers: [i32; 5] = [1, 2, 3, 4, 5];
 // [Data type; size of the array]
@@ -236,7 +238,41 @@ let arr0 = [1, 2, 3]; // We can let the compiler infer the data type
 let arr: [_; 3] = ['a', 'b', 'c']; // If we still want to declare the capacity, we can use this. The data type is left undeclared using an underscore, but the capacity of the array is still set to 3. 
 ```
 
+#### Initializing to the same value at once
+
+```rust
+let list: [i32, 100] = [1; 100]; // [1 = value, 100 = the number elements]
+
+assert!(list[0] == 1);
+assert!(list[99] == 1);
+assert!(list.len() == 100);
+
+println!("Success!");
+```
+
+#### Using get method
+```rust
+let names: [String; 2] = [String::from("Sunfei"), "Sunface".to_string()];
+
+// 'Get' returns an Option<T>, it's safer to use than raw index access (aka names[1]).
+let name0 = match names.get(0) {
+        Some(value) => value,
+        None => {
+            println!("Failed to get value at index 0!");
+            return; // Exits early so `name0` is guaranteed to have a valid value below
+        }
+    };
+
+println!("Success! Got: {}", name0);
+```
+
 ### 2. Tuples
+
+A ways to stored related pieces of information in a single variable.
+
+A collection of values of different types grouped together as a single compound value (type composed of other types).
+
+Stored as a fixed-size contigious block of memory on the stack.
 
 ```rust
 let person: (String, i32, bool) = ("Alice".to_string(), 30, false);
@@ -284,6 +320,8 @@ First element: 4
 ### 3. Slices
 Dynamically sized view into a contiguous region of memory.
 
+Provides a way to borrow part of a collection without taking ownership of the entire collection. Can be created from arrats, vectors, Strings, and other collections implementing the deref trait.
+
 ``` rust
 let number_slices: &[i32] = &[1, 2, 3, 4, 5];
 ```
@@ -294,6 +332,29 @@ let animals: &[&str] = &["Lion", "Elephant", "Crocodile"];
 
 ``` rust
 let book: &[&String] = &[&"IT".to_string(), "Harry Potter".to_string(), "ZEN".to_string()];
+```
+
+```rust
+let arr: [i32; 3] = [1, 2, 3];
+let s1: &[i32] = &arr[0..2]; // slice from index 0 to 2 (exclusive of 2). Note: must use a reference '&'
+```
+
+```rust
+let s: &str = "hello, world"; // we cannot use str directly... We have to use &str
+```
+
+```rust 
+let arr: [char; 3] = ['a', 'b', 'c'];
+let slice: &[char] = &arr[..2]; // same a [0..2]. This is just shorthand for first 2 elements.
+
+// Measures the fat pointer (of the array slice) itself (pointer + length = 8 + 8 = 16 bytes)
+assert_eq!(std::mem::size_of_val(&slice), 16);
+
+// Measures the actual 2 `char` elements pointed to by the slice (2 * 4 = 8 bytes)
+assert_eq!(std::mem::size_of_val(slice), 8); 
+
+// Measures the full 3-element array on the stack (3 * 4 = 12 bytes)
+assert_eq!(std::mem::size_of_val(&arr), 12);
 ```
 
 ### 4. Strings vs String Slices (&str)
@@ -371,6 +432,24 @@ fn main(){
 fn main(){
     let s: &str = "hello, world";
     greetings(s) // we don't need to pass a reference to s (&s) since s is already the type we need
+}
+
+fn greetings(s: &str) {
+    println!("{}", s)
+}
+```
+
+Rust can implicitly convert a String reference into a string slice (&str)
+```rust
+fn main(){
+    let mut s: String = "hello";
+    greetings(&s) // pass a reference to a string even though the function asks for a string slice. The complier can implicitly convert between these two data types.
+
+    s.clear(); // note: clear is not the same a drop. clear clears the underlying data from memory but does not free it. A string still exists with the prior capacity. it is simply empty.
+
+    assert!(s.is_empty());
+    assert_eq!(0, s.len());
+    assert_eq!(5, s.capacity()) //  Original data: hello = 5 chars
 }
 
 fn greetings(s: &str) {
