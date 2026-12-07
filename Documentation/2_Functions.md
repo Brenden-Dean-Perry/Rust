@@ -32,7 +32,17 @@ fn hello_message(message: &str){
 
 ## Expressions verse statements
 - Expressions anything that returns a value.
+
+```rust 
+x + 2 // expression. Notice the missing ";"
+```
+
 - Statements are anything that do not return a value.
+
+```rust
+let x: i32 = 5; // statments end in ";"
+```
+
 
 ### Expression:
 - Values: 5
@@ -43,16 +53,7 @@ fn hello_message(message: &str){
 
 For example:
 
-Rust does not allow use to declar variables outside of the main function. So this will not work
-``` rust
-fn main(){
-    // Main program
-}
-
-let x = {
-    // code
-};
-```
+Rust does not allow use to declare variables outside of the main function.
 
 Instead you need to use const or static keyword for global variables declared outside of main:
 
@@ -62,7 +63,7 @@ fn main(){
 }
 
 
-const x = {
+const x = { // const or static. Not let.
     // code
 };
 ```
@@ -77,7 +78,7 @@ fn main(){
     let x: i32 {
         let price: i32 = 5;
         let qty: i32 = 10;
-        price * qty;
+        price * qty // the return value expression does not end in ";"
     }
 }
 ```
@@ -89,6 +90,46 @@ fn main(){
 }
 
 fn add(value: i32, other: i32) -> i32{
-    value + other;
+    value + other // again this doesn't end in a ";" since this is the return value
+}
+```
+
+Another example:
+```rust 
+// This function returns the unit type since the inner scope doesn't return a value. It only has a statement.
+let z: () = {
+    x + 2; // statement since it ends in ";"
+}
+
+// This function does return a value becuase the inner scope has an expression that evaluates to a value.
+let z: i32 = {
+    x + 2 // expression since no ";"
+}
+
+let z: i32 {
+    let mut x = 1;
+    x += 2;
+    x // return expression of x
+}
+
+```
+
+## Diverging fucnctions
+Diverging functions never return to the caller. E.g., the function panics, loops forever, or quits the program.
+
+``` rust 
+// this is a divergent function that never returns to th caller. We can annotate this with the bang (!) operator.
+fn never_return -> ! {
+    panic!() // panic macro immediately panics and exit the program
+}
+
+// other macros enabling methods to not return to the caller
+
+fn not_implemented() -> ! {
+    unimplemented!()
+}
+
+fn not_implemented_2() -> ! {
+    todo!()
 }
 ```
