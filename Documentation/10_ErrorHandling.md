@@ -1,6 +1,9 @@
 # Error Handling
 In many cases, Rust requires you to acknowledge the possibility of an error and to take some action before your code will compile.
 
+
+Since there is no <code>null</code> in Rust, we have to use enum Option<T> to deal with cases when the value is absent.
+
 ## Option & Result Types
 
 Option<T> is an enum and is used when a value may not be present. Therefore, it will avoid the issues related to null references common in other programming languages.
@@ -37,6 +40,30 @@ match result {
 ```
 Output:
 Cannot divide by Zero!
+
+``` rust
+
+fn main(){
+    let five: Option<i32> = Some(5);
+    let six: Option<i32> = plus_one(five);
+    let none:Option<i32> = plus_one(None);
+
+    if let Some(n) = six { // unwrap size by de-constructing into n using pattern matching
+        println!("{}", n);
+        println!("Success!");
+    }
+    else{
+        panic!("Error encountered!");
+    }
+}
+
+fn plus_one(x: Option<i32>) -> Option<i32>{
+    match x {
+        None => None,
+        Some(i) => Some(i + 1),
+    } // not this is an expression. Doesn't end in ';' so the result of the match is returned back from the function.
+}
+```
 
 ## Panic
 

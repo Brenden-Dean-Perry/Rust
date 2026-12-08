@@ -29,15 +29,26 @@ Setting values with conditionals:
 ``` rust
 let condition = true;
 let number = if condition {5} else {6};
+
+let mut x:i32 = 5;
+let value = if condition{
+    x = x + 1;
+    x // expression to return 
+} else{
+    x =  x - 1;
+    x // expression to return
+}
 ```
 
 ## Loops
 Rust provides 3 times of loops:
-1. Standard loop
+1. (Infinite) loop
 2. while
 3. for
 
-### (Standard) Loop
+Rust also has the ability to <code>break</code> and <code>continue</code>.
+
+### (Infinite) Loop
 
 <u> The unconditional loop: </u>
 ```rust
@@ -64,6 +75,7 @@ The result is 20
 
 <u>Nested loop labels:</u>
 
+Loops must be annotated with some 'label and the label must beon the break/continue statement. 
 ``` rust
 let mut count = 0;
 'counting_up: loop{ // label
@@ -86,7 +98,7 @@ let mut count = 0;
 ### While loop
 
 ``` rust
-let mut number = 3;
+let mut number: i32 = 3;
 while number != 0 {
     println!("{number}");
     number -= 1;
@@ -96,10 +108,43 @@ while number != 0 {
 ### For loop
 
 ``` rust
-let a = [1, 2, 3, 4, 5, 6];
-for element in a {
+let a: [i32; 6] = [1, 2, 3, 4, 5, 6];
+for element in a { // The element values are copied into element since values live on stack. The is no move or ownership transfer.
     println!("{element}");
 }
+
+println!("{:}", a);
+```
+Output:
+```
+1
+2
+3
+4
+5
+6
+[1, 2, 3, 4, 5, 6]
+```
+
+``` rust
+let msgs: [String; 2] = [String::from("Hello"), String::from("world!")];
+for msg in msgs {
+    println!("{}", msg);
+}
+
+// Error!
+println!("{:}", msgs); // This will actually fail since the for loop took ownership of provided strings (reference values) in msgs. 
+// Error!
+```
+Instead, we must borrow the values by reference rather than taking ownership:
+
+```rust
+let msgs: [String; 2] = [String::from("Hello"), String::from("world!")];
+for msg in &msgs { // Passed values by reference. msg gets a pointer to the backing memory rather than taking ownership of the data.
+    println!("{}", msg);
+}
+
+println!("{:}", msgs); // This works now. Since msgs still owns the underlying data!
 ```
 
 ### Use of ranges
@@ -172,4 +217,21 @@ fn main(){
     print!("Success");
 }
 
+```
+
+Iterate the indexing of an array.
+```rust
+let a: [i32; 4] = [4, 3, 2, 1];
+
+// Iterate the index and value in array a
+for (i, v) in a.iter().enumerate(){
+    println!("The {}th element is {}", i+1, v); // 
+}
+```
+Output:
+```
+The 1th element is 4
+The 2th element is 3
+The 3th element is 2
+The 4th element is 1
 ```

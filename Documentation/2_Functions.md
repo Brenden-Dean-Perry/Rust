@@ -19,11 +19,6 @@ fn print(value: i32){
     println!("Value: {}", value);
 }
 
-fn compute(value: i32) -> i32{
-    value + 1; 
-}
-// Note: there is no return keyworked in rust. The last line of a function is evaluated for return. This is a unique feature of rust.
-
 // As a reminder, &str is a string slice. A reference to a string. 
 fn hello_message(message: &str){
     println!("Hello {}", message);

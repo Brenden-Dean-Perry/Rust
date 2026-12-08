@@ -2,6 +2,10 @@
 
 An Enum is a versatile tool used to represent a type that can take on one of several possible variants.
 
+We can only access one variant of an enum at a time.
+
+Enums in Rust can hold information using tuples. Especially useful when using the pattern matching.
+
 ``` rust
 enum IpAddressKind {
     V4,
@@ -10,6 +14,16 @@ enum IpAddressKind {
 
 let four: IpAddressKind = IpAddressKind::V4;
 let six: IpAddressKind = IpAddressKind::V6;
+```
+
+Setting the enumeration
+```rust
+// We are able to set custom enum values like must other languages. By default, rust will select values if not provided.
+enum Number{
+    Zero = 10, 
+    One = 11,
+    Two = 12
+}
 ```
 
 ## Not your standard Enum
@@ -57,3 +71,34 @@ In C# or C++, modeling this requires creating a base class/interface with four s
 | Variant payloads | Different data types per variant | Same underlying primitive value |
 | Compiler checks | Exhaustive `match` enforcement | Often allows unhandled cases or arbitrary casts |
 | Behavior / Methods | Full `impl` blocks and trait support | None (except Java, which has class-based enums) |
+
+## Enums with pattern matting
+```rust
+enum Message{
+    Quit,
+    Move{x: i32, y:i32},
+    Write(String),
+    ChangeColor(i32, i32, i32),
+}
+
+fn main(){
+    let msg: Message = Message::Move{x: 1, y: 1};
+
+     
+    // Attempt to match the value of `msg` against the `Message::Move` pattern. 
+    // If it matches, extract the `x` field into a new variable `a`, and extract the `y` field into a new variable `b`.
+
+    if let Message::Move { x: a, y: b } = msg {
+
+        // This block ONLY runs if `msg` is `Message::Move`. `a` and `b` are now in scope and hold the extracted coordinate values. 
+
+        assert_eq!(a, b); 
+    } else {
+        
+        // This block runs if `msg` is ANY OTHER variant of the `Message` enum. `a` and `b` do not exist in this scope.
+
+        panic!("Error encountered!"); 
+    }
+    println!("Success!");
+}
+```

@@ -1,3 +1,7 @@
 fn main() {
-    println!("Hello, world!");
+    println!("{}", get_msg());
+}
+
+fn get_msg() -> &'static str {
+    return "Hello, world!";
 }

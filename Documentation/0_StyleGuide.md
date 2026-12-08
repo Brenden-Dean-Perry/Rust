@@ -92,6 +92,6 @@ Value of x: 5 and value of y: 6
 
 Notes on printing elements:
 - {}: Intended for end users and readable text. Built-in primitives (like numbers, booleans, and strings) implement Display, while custom structs and enums usually do not unless you implement it manually.
-- {:?} Intended for debugging, logging, and inspecting internal structure. Many types—including collections, Option, Result, and custom structs
+- {:?} Intended for debugging, logging, and inspecting internal structure. Many types—including collections, Option, Result, and custom structs.
 - {:#?} ("pretty-print") formats the debug output across multiple lines with indentation, which is helpful for deeply nested structs or large collections.
 - {:.2} formates the output to print the value with two decimal places. Rust will automatically round the value.
