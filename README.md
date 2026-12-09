@@ -41,6 +41,11 @@ rustc --version
 cargo --version
 ```
 
+To update you version of rust we run:
+``` powershell
+rustup --version
+```
+
 Note: You will also need C++ development dependencies. This is likely already installed through Visual Studio installer. You just need to make sure that C++ development is checked as an option on your installation of Visual Studio. If not, you can always modify your installation through the Visual Studio Installer.
 
 ## Getting Started
